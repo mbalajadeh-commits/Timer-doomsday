@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOOMSDAY COUNTDOWN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:grid;place-items:center;
+background:radial-gradient(circle,#26382a,#080b0b 70%);
+color:white;font-family:Arial,sans-serif;text-align:center;
+}
+main{width:95%;max-width:750px}
+.logo{
+width:85px;height:85px;border:1px solid #a4cc91;
+border-radius:50%;display:grid;place-items:center;
+margin:auto;font-size:45px;color:#a4cc91;
+}
+h1{font-size:clamp(40px,10vw,75px);margin:20px 0 10px}
+.subtitle{color:#a4cc91;letter-spacing:4px;margin-bottom:35px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.unit{
+background:#ffffff0b;border:1px solid #a4cc9155;
+border-radius:12px;padding:20px 5px;
+}
+.number{font-size:clamp(25px,7vw,55px);font-weight:bold}
+.label{display:block;color:#a4cc91;font-size:11px;margin-top:10px}
+.date{margin-top:30px;color:#ccc}
+footer{margin-top:40px;color:#71806e;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">D</div>
+<p style="color:#a4cc91;letter-spacing:4px">THE MARVEL COUNTDOWN</p>
+<h1>DOOMSDAY</h1>
+<div class="subtitle">THE END IS CLOSER</div>
+
+<div class="timer">
+<div class="unit"><span class="number" id="days">00</span><span class="label">DAYS</span></div>
+<div class="unit"><span class="number" id="hours">00</span><span class="label">HOURS</span></div>
+<div class="unit"><span class="number" id="minutes">00</span><span class="label">MINUTES</span></div>
+<div class="unit"><span class="number" id="seconds">00</span><span class="label">SECONDS</span></div>
+</div>
+
+<div class="date" id="status">16 DECEMBER 2026</div>
+<footer>FAN MADE COUNTDOWN</footer>
+</main>
+
+<script>
+if(window.Telegram?.WebApp){
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+}
+
+const release = new Date("2026-12-16T00:00:00+01:00").getTime();
+
+function update(){
+let t=release-Date.now();
+
+if(t<=0){
+document.getElementById("status").innerText="DOOMSDAY IS HERE";
+t=0;
+}
+
+const d=Math.floor(t/86400000);
+const h=Math.floor(t%86400000/3600000);
+const m=Math.floor(t%3600000/60000);
+const s=Math.floor(t%60000/1000);
+
+document.getElementById("days").innerText=d;
+document.getElementById("hours").innerText=String(h).padStart(2,"0");
+document.getElementById("minutes").innerText=String(m).padStart(2,"0");
+document.getElementById("seconds").innerText=String(s).padStart(2,"0");
+}
+
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
